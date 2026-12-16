@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Gallery from '../../components/Gallery.astro';
 import { projects } from '../../data/site.js';
 
 export function getStaticPaths() {
@@ -20,7 +21,6 @@ const { project, next } = Astro.props;
         <a class="back" href="/projects">
           <span class="arrow" aria-hidden="true">&larr;</span> All projects
         </a>
-        <span class="tag">{project.id}</span>
       </div>
 
       <h1>{project.title}</h1>
@@ -41,6 +41,12 @@ const { project, next } = Astro.props;
       )}
     </header>
 
+    {project.video && (
+      <figure class="case-media">
+        <video src={project.video} poster={project.poster} autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label={`${project.title} demo`}></video>
+      </figure>
+    )}
+
     <div class="case-body">
       {project.sections.map((section) => (
         <section>
@@ -54,6 +60,8 @@ const { project, next } = Astro.props;
         </section>
       ))}
     </div>
+
+    {project.gallery?.length > 0 && <Gallery items={project.gallery} title={project.title} />}
 
     <a class="next" href={`/projects/${next.slug}`}>
       <span class="tag">Next</span>

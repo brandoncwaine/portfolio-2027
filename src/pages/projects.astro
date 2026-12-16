@@ -7,10 +7,10 @@ import { projects } from '../data/site.js';
 <Layout title="Projects" description="Ecommerce builds, products and side projects designed and developed by Brandon Waine.">
   <header class="hero">
     <h1>Projects</h1>
-    <p>A running list of things I have designed, built, or both.</p>
+    <p>A collection of projects that I think are worthy of a showcase.</p>
   </header>
 
-  <div class="list">
-    {projects.map((project) => <ProjectCard project={project} variant="list" />)}
+  <div class="grid two">
+    {projects.map((project) => <ProjectCard project={project} />)}
   </div>
 </Layout>

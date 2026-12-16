@@ -1,20 +1,52 @@
 ---
-const { project, variant = 'grid' } = Astro.props;
+import { Image } from 'astro:assets';
+
+const { project } = Astro.props;
+
+const files = import.meta.glob('/src/assets/projects/**/*.{png,jpg,jpeg,webp,avif}', { eager: true });
+const coverSrc = project.cover ?? project.gallery?.[0]?.src;
+const cover = coverSrc ? files[`/src/assets/projects/${coverSrc}`]?.default : undefined;
 ---
 
-{variant === 'grid' ? (
-  <a class="card" href={`/projects/${project.slug}`}>
-    <span class="tag">{project.id}</span>
-    <h3>{project.title}</h3>
-    <p>{project.blurb}</p>
-  </a>
-) : (
-  <a class="card" href={`/projects/${project.slug}`}>
-    <span class="tag">{project.id}</span>
-    <div class="body">
-      <h3>{project.title}</h3>
-      <p>{project.blurb}</p>
-    </div>
-    <span class="year">{project.year}</span>
-  </a>
-)}
+<a class="card" href={`/projects/${project.slug}`} data-card-video={project.video ? '' : undefined}>
+  <div class="card-media">
+    {project.poster ? (
+      <img src={project.poster} alt="" loading="lazy" decoding="async" width="1280" height="720" />
+    ) : cover ? (
+      <Image src={cover} alt="" widths={[320, 640, 960]} sizes="(max-width: 760px) 100vw, 440px" format="webp" loading="lazy" />
+    ) : (
+      <span class="card-placeholder" aria-hidden="true">{project.title}</span>
+    )}
+    {project.video && (
+      <video src={project.video} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    )}
+  </div>
+
+  <span class="card-meta">{project.year} · {project.at}</span>
+  <h3>{project.title}</h3>
+  <p>{project.blurb}</p>
+</a>
+
+<script>
+  function setup() {
+    if (!matchMedia('(hover: hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    document.querySelectorAll<HTMLElement>('[data-card-video]').forEach((card) => {
+      const video = card.querySelector('video');
+      if (!video || card.dataset.ready) return;
+      card.dataset.ready = '1';
+
+      card.addEventListener('mouseenter', () => {
+        video.play().catch(() => {});
+      });
+      video.addEventListener('playing', () => card.classList.add('is-playing'));
+      card.addEventListener('mouseleave', () => {
+        card.classList.remove('is-playing');
+        video.pause();
+        video.currentTime = 0;
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', setup);
+</script>
