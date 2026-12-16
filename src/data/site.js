@@ -1,9 +1,12 @@
 export const site = {
   name: "Brandon Waine",
+  url: "https://brandonwaine.com",
   role: "Designer and developer",
+  jobTitle: "Ecommerce Developer",
+  location: { city: "London", country: "United Kingdom", countryCode: "GB" },
   intro:
     "Developer building high converting features for medium to large scale ecommerce brands.",
-  email: "you@example.com",
+  email: "brandonwaine@outlook.com",
 
   // Set active: false to hide the pill entirely.
   status: {
@@ -26,7 +29,12 @@ export const site = {
     {
       label: "LinkedIn",
       value: "/in/brandonwaine",
-      href: "https://linkedin.com/in/brandon.waine",
+      href: "https://www.linkedin.com/in/brandonwaine",
+    },
+    {
+      label: "Instagram",
+      value: "@brandonwaine",
+      href: "https://www.instagram.com/brandonwaine",
     },
   ],
 };
@@ -74,38 +82,6 @@ export const projects = [
   },
   {
     id: "002",
-    slug: "laidback-london",
-    title: "Laidback London",
-    blurb:
-      "A full ecommerce build for the footwear brand, extended from two initial page designs into the entire site.",
-    year: "2026",
-    role: "Development",
-    at: "54 Bit Studios",
-    live: "",
-    sections: [
-      {
-        heading: "The brief",
-        body: [
-          "The project started with designs for two pages: the homepage and the product page. Everything else — the rest of a full ecommerce site — had to follow from those.",
-        ],
-      },
-      {
-        heading: "Extending the system",
-        body: [
-          "Rather than treat the two designs as one-offs, I pulled the type scale, spacing and component patterns out of them and used those to build the remaining templates. The pages that were never designed still read as though they were.",
-          "That is the part of this kind of work I enjoy most: taking a small set of decisions someone has made carefully and extending them without diluting them.",
-        ],
-      },
-      {
-        heading: "Performance",
-        body: [
-          "The site scores highly across Lighthouse. On an ecommerce build that is not a vanity metric — the speed of the product page is part of whether the product sells.",
-        ],
-      },
-    ],
-  },
-  {
-    id: "003",
     slug: "ai-drive-thru",
     title: "AI-Powered Drive-Thru",
     blurb:
@@ -143,7 +119,7 @@ export const projects = [
     ],
   },
   {
-    id: "004",
+    id: "003",
     slug: "buccs-life-hackathon",
     title: "BUCCS Life Hackathon",
     blurb:
@@ -180,7 +156,7 @@ export const projects = [
     ],
   },
   {
-    id: "005",
+    id: "004",
     slug: "bu-sustainability-platform",
     title: "BU Sustainability Platform",
     blurb:

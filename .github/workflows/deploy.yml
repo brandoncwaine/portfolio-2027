@@ -54,6 +54,6 @@ jobs:
             set net:timeout 20;
             set net:reconnect-interval-base 5;
             set ftp:passive-mode true;
-            mirror --reverse --verbose --parallel=1 ./dist/ $DEST;
+            mirror --reverse --delete --verbose --parallel=1 -x '^\.htaccess$' -x '^\.well-known/' -x '^cgi-bin/' -x '^google[0-9a-f]+\.html$' ./dist/ $DEST;
             bye
           "

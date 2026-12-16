@@ -13,7 +13,7 @@ export function getStaticPaths() {
 const { project, next } = Astro.props;
 ---
 
-<Layout title={project.title} description={project.blurb}>
+<Layout title={project.title} description={`${project.blurb} A project by Brandon Waine.`}>
   <article class="case">
     <header class="hero case-head">
       <div class="case-top">

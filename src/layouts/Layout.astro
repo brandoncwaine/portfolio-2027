@@ -6,11 +6,49 @@ import Footer from '../components/Footer.astro';
 import { site } from '../data/site.js';
 
 const { title, description = site.intro } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const pageTitle = title
+  ? `${title} | ${site.name}`
+  : `${site.name} — ${site.jobTitle}, ${site.location.city}`;
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+
+const sameAs = site.links
+  .map((link) => link.href)
+  .filter((href) => href.startsWith('https://'));
+
+const personId = `${site.url}/#person`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: site.name,
+      url: site.url,
+      jobTitle: site.jobTitle,
+      description: site.intro,
+      email: `mailto:${site.email}`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: site.location.city,
+        addressCountry: site.location.countryCode,
+      },
+      worksFor: { '@type': 'Organization', name: site.status.org },
+      knowsAbout: ['Ecommerce development', 'Shopify', 'Front-end development', 'Web design'],
+      sameAs,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      author: { '@id': personId },
+    },
+  ],
+};
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -18,9 +56,17 @@ const pageTitle = title ? `${title} | ${site.name}` : site.name;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={title ? 'website' : 'profile'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <ClientRouter />
   </head>
   <body>
